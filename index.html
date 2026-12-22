@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Omer Keys</title><link rel="stylesheet" href="style.css"></head>
+<body>
+<header>
+  <div class="seg" id="tab"><button data-v="ease" class="on">Easing</button><button data-v="ramp">Speed ramp</button><button data-v="tools">Tools</button></div>
+  <canvas id="graph" tabindex="0"></canvas>
+  <div id="ball"><span id="dot"></span></div>
+  <p id="info">Select keyframes in the timeline.</p>
+  <div class="chips" id="pairs"></div>
+</header>
+<main>
+  <section id="easePage">
+    <div class="bar"><input type="text" id="bez" class="search" spellcheck="false"><button id="flip">⇄ Flip</button><button id="copy">Copy</button><button id="paste">Paste</button></div>
+    <button id="smooth" class="block" hidden>Smooth through keys</button>
+    <h2>Curves</h2>
+    <div class="grid ease" id="presets"></div>
+    <h2>My curves</h2>
+    <div class="bar"><input type="text" id="name" class="search" placeholder="Curve name"><button id="saveCurve">Save</button></div>
+    <div class="grid" id="mine"></div>
+    <p class="hint">Select keyframes and their curve shows here. Every change applies at once (Ctrl+Z undoes it).</p>
+    <p class="hint">Drag the dots. Double-click to add or remove a point. The faint area is the speed.</p>
+  </section>
+  <section id="rampPage" hidden>
+    <div class="bar"><input type="text" id="speeds" class="search" spellcheck="false"></div>
+    <label class="check"><input type="checkbox" id="keep" checked><span>Keep layer length</span></label>
+    <label class="check"><input type="checkbox" id="blend"><span>Smooth frames (Pixel Motion)</span></label>
+    <h2>Ramps</h2>
+    <div class="grid ease" id="ramps"></div>
+    <p class="hint">Drag points up for faster, down for slower. Double-click to add or remove a point.</p>
+  </section>
+  <section id="toolsPage" hidden>
+    <h2>Keyframe type</h2>
+    <div class="grid ease" id="interp"></div>
+    <h2>Timing</h2>
+    <div class="grid ease" id="timing"></div>
+    <h2>Keyframes</h2>
+    <div class="grid ease" id="manage"></div>
+    <h2>Motion path</h2>
+    <div class="grid ease" id="paths"></div>
+    <h2>Loop</h2>
+    <div class="grid ease" id="loops"><button data-v="cycle">Cycle</button><button data-v="pingpong">Ping-pong</button><button data-v="continue">Continue</button><button data-v="">Off</button></div>
+    <h2>Spring</h2>
+    <div class="grid ease" id="springs"><button data-v="elastic">Elastic</button><button data-v="bounce">Bounce</button><button data-v="">Off</button></div>
+    <label class="row">Strength <input type="range" id="power" min="10" max="200" value="80"><output>80</output></label>
+    <h2>Position</h2>
+    <div class="grid ease"><button id="split">Separate X / Y</button></div>
+    <h2>Stagger layers</h2>
+    <div class="bar"><input type="number" id="gap" class="search" value="3" min="-300" max="300"><button id="stagger">Offset selected layers (frames)</button></div>
+    <h2>Anchor point</h2>
+    <div id="anchor"></div>
+    <p class="hint">Layers are offset in the order you selected them.</p>
+  </section>
+</main>
+<footer>
+  <button id="rampApply" class="primary" hidden>Apply ramp to selected layers</button>
+  <button id="rampReset" hidden>Remove ramp</button>
+  <p id="status"></p>
+</footer>
+<script src="curves.js"></script>
+<script src="main.js"></script>
+<script src="ui.js"></script>
+</body></html>
